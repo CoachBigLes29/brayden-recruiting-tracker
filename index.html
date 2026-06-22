@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brayden Tarver 2027 Recruiting Tracker</title>
+  <style>
+    :root {
+      --bg:#08111f; --panel:#0f1b2d; --panel2:#13243b; --text:#f8fbff; --muted:#a9b8cc;
+      --blue:#1d4ed8; --red:#dc2626; --white:#ffffff; --green:#16a34a; --yellow:#f59e0b;
+      --border:rgba(255,255,255,.12); --shadow:0 24px 70px rgba(0,0,0,.38);
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:
+      radial-gradient(circle at top left, rgba(29,78,216,.32), transparent 35%),
+      radial-gradient(circle at 85% 20%, rgba(220,38,38,.22), transparent 30%),
+      var(--bg); color:var(--text); }
+    .wrap { max-width:1320px; margin:0 auto; padding:28px 18px 60px; }
+    .hero { background:linear-gradient(135deg, rgba(29,78,216,.92), rgba(11,26,50,.94) 55%, rgba(220,38,38,.78)); border:1px solid var(--border); box-shadow:var(--shadow); border-radius:28px; padding:28px; overflow:hidden; position:relative; }
+    .hero:after { content:""; position:absolute; inset:auto -80px -120px auto; width:320px; height:320px; border-radius:50%; background:rgba(255,255,255,.08); }
+    h1 { margin:0 0 8px; font-size:clamp(28px,4vw,48px); letter-spacing:-.04em; line-height:1.02; }
+    .sub { color:#e8f0ff; font-size:clamp(14px,2vw,18px); max-width:900px; }
+    .badgeRow { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .badge { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); padding:9px 12px; border-radius:999px; font-weight:700; }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0; }
+    .card { background:rgba(15,27,45,.84); backdrop-filter:blur(10px); border:1px solid var(--border); border-radius:20px; padding:18px; box-shadow:0 14px 35px rgba(0,0,0,.22); }
+    .kpi { font-size:34px; font-weight:900; letter-spacing:-.03em; }
+    .label { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:22px 0 12px; }
+    input, select, button, textarea { border-radius:12px; border:1px solid var(--border); background:#0c1728; color:var(--text); padding:11px 12px; font:inherit; }
+    input, select { min-height:44px; }
+    input.search { min-width:min(440px,100%); flex:1; }
+    button { cursor:pointer; font-weight:800; transition:.18s transform,.18s background; }
+    button:hover { transform:translateY(-1px); background:#162640; }
+    .primary { background:linear-gradient(135deg,var(--blue),#2563eb); border:0; }
+    .danger { background:linear-gradient(135deg,#991b1b,var(--red)); border:0; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0; }
+    .tab { padding:12px 14px; background:#0c1728; border:1px solid var(--border); border-radius:14px; }
+    .tab.active { background:linear-gradient(135deg,var(--blue),#1e3a8a); }
+    section { display:none; }
+    section.active { display:block; }
+    .tableWrap { overflow:auto; border:1px solid var(--border); border-radius:18px; background:rgba(8,17,31,.62); }
+    table { width:100%; border-collapse:separate; border-spacing:0; min-width:950px; }
+    th, td { padding:12px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; font-size:14px; }
+    th { position:sticky; top:0; background:#10213a; color:#fff; z-index:2; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+    td[contenteditable="true"] { background:rgba(255,255,255,.025); outline:0; }
+    td[contenteditable="true"]:focus { box-shadow: inset 0 0 0 2px #60a5fa; background:#0b1d35; }
+    .pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 9px; font-weight:900; font-size:12px; white-space:nowrap; }
+    .tier1 { background:rgba(220,38,38,.18); color:#fecaca; }
+    .tier2 { background:rgba(245,158,11,.18); color:#fde68a; }
+    .tier3 { background:rgba(22,163,74,.18); color:#bbf7d0; }
+    .sent { background:rgba(22,163,74,.18); color:#bbf7d0; }
+    .draft { background:rgba(59,130,246,.18); color:#bfdbfe; }
+    .future { background:rgba(148,163,184,.18); color:#e2e8f0; }
+    .needed { background:rgba(245,158,11,.22); color:#fde68a; }
+    .note { color:var(--muted); line-height:1.55; }
+    .instructions { line-height:1.6; }
+    .instructions code { background:#07101d; padding:2px 6px; border-radius:6px; color:#bfdbfe; }
+    .footer { margin-top:28px; color:var(--muted); font-size:13px; }
+    @media (max-width:800px) { .grid { grid-template-columns:1fr 1fr; } .hero { padding:22px; } }
+    @media (max-width:520px) { .grid { grid-template-columns:1fr; } }
+    @media print { body { background:#fff; color:#000; } .toolbar,.tabs,.instructions button { display:none; } .card,.hero { box-shadow:none; color:#000; } section { display:block; page-break-after:always; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Brayden Tarver 2027 Recruiting Tracker</h1>
+    <div class="sub">6.58s 60-yd | 190 lbs | CF / 2B / UTL | Dickinson HS 6A | BraydenTarver2027.com | Target: D1 offer by Aug 1, 2026</div>
+    <div class="badgeRow">
+      <div class="badge">Baseball Recruiting</div><div class="badge">Coach Contact Log</div><div class="badge">Campaign Calendar</div><div class="badge">Season Stats</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="label">Schools Tracked</div><div class="kpi" id="kpiSchools">0</div></div>
+    <div class="card"><div class="label">Emails Sent</div><div class="kpi" id="kpiSent">0</div></div>
+    <div class="card"><div class="label">Drafts Ready</div><div class="kpi" id="kpiDrafts">0</div></div>
+    <div class="card"><div class="label">Need Research</div><div class="kpi" id="kpiResearch">0</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="tracker">Master Tracker</button>
+    <button class="tab" data-tab="research">Email Research</button>
+    <button class="tab" data-tab="calendar">Campaign Calendar</button>
+    <button class="tab" data-tab="stats">Season Stats</button>
+    <button class="tab" data-tab="instructions">Hostinger Instructions</button>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" id="search" placeholder="Search school, coach, division, status..." />
+    <select id="tierFilter"><option value="">All Tiers</option><option>TIER 1</option><option>TIER 2</option><option>TIER 3</option></select>
+    <select id="statusFilter"><option value="">All Statuses</option><option>EMAIL SENT</option><option>DRAFT READY</option><option>RESEARCH NEEDED</option></select>
+    <button class="primary" id="saveBtn">Save Changes</button>
+    <button id="exportBtn">Export JSON Backup</button>
+    <button id="printBtn">Print / Save PDF</button>
+    <button class="danger" id="resetBtn">Reset Sample Data</button>
+  </div>
+
+  <section id="tracker" class="active"><div class="card"><h2>Master Tracker</h2><p class="note">Click any table cell to edit. Use Save Changes so edits stay in this browser.</p><div class="tableWrap" id="trackerTable"></div></div></section>
+  <section id="research"><div class="card"><h2>Email Research</h2><p class="note">TIP: Go to each school&#x27;s official athletic website → Baseball Coaches page → Find recruiting coordinator or head coach email</p><div class="tableWrap" id="researchTable"></div></div></section>
+  <section id="calendar"><div class="card"><h2>Campaign Calendar</h2><div class="tableWrap" id="calendarTable"></div></div></section>
+  <section id="stats"><div class="card"><h2>Season Stats</h2><p class="note">Batting average is calculated automatically from AB and H when possible.</p><div class="tableWrap" id="statsTable"></div></div></section>
+  <section id="instructions"><div class="card instructions">
+    <h2>How to upload this to Hostinger</h2>
+    <ol>
+      <li>Log in to Hostinger hPanel.</li>
+      <li>Open <strong>Websites</strong> then choose your site.</li>
+      <li>Go to <strong>Files</strong> → <strong>File Manager</strong>.</li>
+      <li>Open the folder named <code>public_html</code>.</li>
+      <li>Upload this file as <code>index.html</code>. If your site already has an index file, rename the old one first or upload this into a subfolder like <code>recruiting</code>.</li>
+      <li>Visit your domain. If uploaded into a subfolder, visit <code>yourdomain.com/recruiting/</code>.</li>
+    </ol>
+    <h3>Important editing note</h3>
+    <p>This page saves edits in the browser using local storage. That is great for quick private tracking, but it does not update the website for every visitor. To permanently update the public data, edit the <code>defaultData</code> section inside this HTML file or export a JSON backup and paste it back into the file later.</p>
+    <h3>Best setup</h3>
+    <p>For personal tracking, keep this page private or password-protected in Hostinger. For public recruiting, remove private email addresses and notes before publishing.</p>
+  </div></section>
+
+  <div class="footer">Built from BraydenTarver2027_RecruitingTracker.xlsx. Last browser save: <span id="lastSaved">not saved yet</span>.</div>
+</div>
+<script>
+const defaultData = {
+  "meta": {
+    "title": "🎯 BRAYDEN TARVER — CLASS OF 2027 | RECRUITING CONTACT TRACKER",
+    "subtitle": "6.58s 60-yd | 190lbs | CF/2B/UTL | Dickinson HS 6A | BraydenTarver2027.com | Target: D1 Offer by Aug 1, 2026",
+    "updated": "Update this page after every recruiting contact."
+  },
+  "master": {
+    "headers": [
+      "School",
+      "Division",
+      "Tier",
+      "Coach Name",
+      "Role",
+      "Email Address",
+      "X Handle",
+      "Draft Created",
+      "Email Sent",
+      "Status",
+      "Response",
+      "Follow-Up #1",
+      "Follow-Up #2",
+      "Follow-Up #3",
+      "Notes"
+    ],
+    "rows": [
+      {
+        "School": "Texas A&M",
+        "Division": "D1 / SEC",
+        "Tier": "TIER 1",
+        "Coach Name": "Michael Earley",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@earleybaseball",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "EMAIL SENT",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "TCU",
+        "Division": "D1 / Big 12",
+        "Tier": "TIER 1",
+        "Coach Name": "Kirk Saarloos",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@KirkSaarloosTCU",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "EMAIL SENT",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Texas Tech",
+        "Division": "D1 / Big 12",
+        "Tier": "TIER 1",
+        "Coach Name": "Tim Tadlock",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@TimTadlockTTU",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Baylor",
+        "Division": "D1 / Big 12",
+        "Tier": "TIER 1",
+        "Coach Name": "Mitch Thompson",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@MitchThompsonBU",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "LSU",
+        "Division": "D1 / SEC",
+        "Tier": "TIER 1",
+        "Coach Name": "Jay Johnson",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@LSUCoachJ",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Oklahoma",
+        "Division": "D1 / SEC",
+        "Tier": "TIER 1",
+        "Coach Name": "Cale Thomas",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@CaleThomas_OU",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Clemson",
+        "Division": "D1 / ACC",
+        "Tier": "TIER 1",
+        "Coach Name": "Erik Bakich",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@ErikBakich",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Florida State",
+        "Division": "D1 / ACC",
+        "Tier": "TIER 1",
+        "Coach Name": "Link Jarrett",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@CoachLinkJarrett",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Duke",
+        "Division": "D1 / ACC",
+        "Tier": "TIER 1",
+        "Coach Name": "Wes Johnson",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@CoachWesJohnson",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Rice",
+        "Division": "D1 / AAC",
+        "Tier": "TIER 1",
+        "Coach Name": "Chris Ruiz",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@CoachRuizRice",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "University of Houston",
+        "Division": "D1 / Big 12",
+        "Tier": "TIER 1",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Missouri",
+        "Division": "D1 / SEC",
+        "Tier": "TIER 1",
+        "Coach Name": "Kerrick Jackson",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@CoachKJackson",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Arizona",
+        "Division": "D1 / Big 12",
+        "Tier": "TIER 1",
+        "Coach Name": "Chip Hale",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@ChipHaleAZ",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Coastal Carolina",
+        "Division": "D1 / Sun Belt",
+        "Tier": "TIER 1",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "DBU",
+        "Division": "D1 / WAC",
+        "Tier": "TIER 1",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Texas State",
+        "Division": "D1 / Sun Belt",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "UTSA",
+        "Division": "D1 / AAC",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Sam Houston State",
+        "Division": "D1 / WAC",
+        "Tier": "TIER 2",
+        "Coach Name": "Matt Deggs",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "@CoachDeggs",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Lamar",
+        "Division": "D1 / WAC",
+        "Tier": "TIER 2",
+        "Coach Name": "Will Davis",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Louisiana Tech",
+        "Division": "D1 / CUSA",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "McNeese State",
+        "Division": "D1 / Southland",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Southeastern Louisiana",
+        "Division": "D1 / Southland",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Incarnate Word",
+        "Division": "D1 / Southland",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Stephen F. Austin",
+        "Division": "D1 / WAC",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Abilene Christian",
+        "Division": "D1 / WAC",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Tarleton State",
+        "Division": "D1 / WAC",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "TAMUCC",
+        "Division": "D1 / Southland",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "UT Arlington",
+        "Division": "D1 / WAC",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Tulane",
+        "Division": "D1 / AAC",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "University of Louisiana",
+        "Division": "D1 / Sun Belt",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "University of New Orleans",
+        "Division": "D1 / Southland",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Northwestern State",
+        "Division": "D1 / Southland",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Nicholls",
+        "Division": "D1 / Southland",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Richmond",
+        "Division": "D1 / A-10",
+        "Tier": "TIER 2",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "HCU",
+        "Division": "D1 / WAC",
+        "Tier": "TIER 3",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Texas Southern",
+        "Division": "D1 / SWAC",
+        "Tier": "TIER 3",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Prairie View A&M",
+        "Division": "D1 / SWAC",
+        "Tier": "TIER 3",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Alvin Community College",
+        "Division": "JUCO",
+        "Tier": "TIER 3",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "San Jacinto College",
+        "Division": "JUCO",
+        "Tier": "TIER 3",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Galveston College",
+        "Division": "JUCO",
+        "Tier": "TIER 3",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      },
+      {
+        "School": "Blinn College",
+        "Division": "JUCO",
+        "Tier": "TIER 3",
+        "Coach Name": "⚠️ RESEARCH NEEDED",
+        "Role": "Head Coach",
+        "Email Address": null,
+        "X Handle": "—",
+        "Draft Created": "✅ Done",
+        "Email Sent": null,
+        "Status": "DRAFT READY",
+        "Response": null,
+        "Follow-Up #1": "Apr 12",
+        "Follow-Up #2": "May 3",
+        "Follow-Up #3": "May 24",
+        "Notes": null
+      }
+    ]
+  },
+  "emailResearch": {
+    "title": "SCHOOLS NEEDING CORRECT COACH EMAIL — RESEARCH & FILL IN",
+    "tip": "TIP: Go to each school's official athletic website → Baseball Coaches page → Find recruiting coordinator or head coach email",
+    "headers": [
+      "School",
+      "Division",
+      "Official Website",
+      "Correct Email (Fill In)",
+      "Notes"
+    ],
+    "rows": [
+      {
+        "School": "Texas State",
+        "Division": "D1 Sun Belt",
+        "Official Website": "txstatebobcats.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "UTSA",
+        "Division": "D1 AAC",
+        "Official Website": "goutsa.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Sam Houston State",
+        "Division": "D1 WAC",
+        "Official Website": "gobearkats.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Lamar",
+        "Division": "D1 WAC",
+        "Official Website": "lamarcardinals.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "U of Houston",
+        "Division": "D1 Big 12",
+        "Official Website": "uhcougars.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Louisiana Tech",
+        "Division": "D1 CUSA",
+        "Official Website": "latechsports.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "McNeese State",
+        "Division": "D1 Southland",
+        "Official Website": "mcneesesports.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Southeastern Louisiana",
+        "Division": "D1 Southland",
+        "Official Website": "lionsports.net/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Incarnate Word",
+        "Division": "D1 Southland",
+        "Official Website": "uiwcardinals.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Stephen F. Austin",
+        "Division": "D1 WAC",
+        "Official Website": "sfajacks.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Abilene Christian",
+        "Division": "D1 WAC",
+        "Official Website": "acusports.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Tarleton State",
+        "Division": "D1 WAC",
+        "Official Website": "tarletonsports.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "TAMUCC",
+        "Division": "D1 Southland",
+        "Official Website": "goislanders.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "UT Arlington",
+        "Division": "D1 WAC",
+        "Official Website": "utamavs.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Tulane",
+        "Division": "D1 AAC",
+        "Official Website": "tulanegreenwave.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Univ. of Louisiana",
+        "Division": "D1 Sun Belt",
+        "Official Website": "ragincajuns.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "U of New Orleans",
+        "Division": "D1 Southland",
+        "Official Website": "unoprivateers.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Northwestern State",
+        "Division": "D1 Southland",
+        "Official Website": "nsudemons.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Nicholls",
+        "Division": "D1 Southland",
+        "Official Website": "nicholls.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Richmond",
+        "Division": "D1 A-10",
+        "Official Website": "richmondspiders.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "HCU",
+        "Division": "D1 WAC",
+        "Official Website": "hcubuckeyes.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Texas Southern",
+        "Division": "D1 SWAC",
+        "Official Website": "tsusports.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Prairie View A&M",
+        "Division": "D1 SWAC",
+        "Official Website": "pvpanthers.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Alvin Community College",
+        "Division": "JUCO",
+        "Official Website": "alvin.edu/athletics",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "San Jacinto College",
+        "Division": "JUCO",
+        "Official Website": "sanjac.edu/athletics",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Galveston College",
+        "Division": "JUCO",
+        "Official Website": "gc.edu/athletics",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Blinn College",
+        "Division": "JUCO",
+        "Official Website": "blinn.edu/athletics",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "DBU",
+        "Division": "D1 WAC",
+        "Official Website": "dbusports.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Coastal Carolina",
+        "Division": "D1 Sun Belt",
+        "Official Website": "goccusports.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Baylor",
+        "Division": "D1 Big 12",
+        "Official Website": "baylorbears.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Missouri",
+        "Division": "D1 SEC",
+        "Official Website": "mutigers.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      },
+      {
+        "School": "Arizona",
+        "Division": "D1 Big 12",
+        "Official Website": "arizonawildcats.com/sports/baseball/coaches",
+        "Correct Email (Fill In)": null,
+        "Notes": null
+      }
+    ]
+  },
+  "calendar": {
+    "title": "BRAYDEN TARVER | RECRUITING CAMPAIGN CALENDAR 2026",
+    "headers": [
+      "Phase",
+      "Date",
+      "Action",
+      "Target Schools",
+      "Status",
+      "Notes"
+    ],
+    "rows": [
+      {
+        "Phase": "🟡 Spring Highlights",
+        "Date": "Mar 22, 2026",
+        "Action": "Initial outreach batch — 56 schools",
+        "Target Schools": "All Tiers",
+        "Status": "IN PROGRESS",
+        "Notes": "Drafts created in Gmail"
+      },
+      {
+        "Phase": "🟡 Spring Highlights",
+        "Date": "Apr 12, 2026",
+        "Action": "Follow-Up #1 — Spring Stat Update",
+        "Target Schools": "All active targets",
+        "Status": "UPCOMING",
+        "Notes": "3 weeks after initial send"
+      },
+      {
+        "Phase": "🟡 Spring Highlights",
+        "Date": "May 3, 2026",
+        "Action": "Follow-Up #2 — Exit Velo Progress Report",
+        "Target Schools": "All active targets",
+        "Status": "UPCOMING",
+        "Notes": "6 weeks after initial send"
+      },
+      {
+        "Phase": "🟡 Spring Highlights",
+        "Date": "May 24, 2026",
+        "Action": "Follow-Up #3 — Summer Showcase Preview",
+        "Target Schools": "All active targets",
+        "Status": "UPCOMING",
+        "Notes": "9 weeks after initial send"
+      },
+      {
+        "Phase": "🟠 Showcase Circuit",
+        "Date": "Jun 1, 2026",
+        "Action": "Pivot messaging to showcase schedule",
+        "Target Schools": "All tiers",
+        "Status": "FUTURE",
+        "Notes": "Tag coaches at showcase events"
+      },
+      {
+        "Phase": "🟠 Showcase Circuit",
+        "Date": "Jun 15, 2026",
+        "Action": "Post showcase schedule on @BraydenTarver7",
+        "Target Schools": "All X handles",
+        "Status": "IN PROGRESS",
+        "Notes": "Tag 2-3 coaches per post"
+      },
+      {
+        "Phase": "🟠 Showcase Circuit",
+        "Date": "Jul 1, 2026",
+        "Action": "Live showcase performance updates",
+        "Target Schools": "All active targets",
+        "Status": "FUTURE",
+        "Notes": "Real-time X posts + email blasts"
+      },
+      {
+        "Phase": "🟠 Showcase Circuit",
+        "Date": "Jul 15, 2026",
+        "Action": "Final push DMs + emails before Aug 1",
+        "Target Schools": "Top 10 targets",
+        "Status": "FUTURE",
+        "Notes": "Personal, specific outreach"
+      },
+      {
+        "Phase": "🔴 Contact Window",
+        "Date": "Aug 1, 2026",
+        "Action": "D1 Contact Window Opens — MISSION TARGET",
+        "Target Schools": "All programs",
+        "Status": "FUTURE",
+        "Notes": "Coaches can officially contact Brayden"
+      }
+    ]
+  },
+  "seasonStats": {
+    "title": "BRAYDEN TARVER | SPRING 2026 SEASON STATS — Update After Every Game",
+    "headers": [
+      "Date",
+      "Opponent",
+      "AB",
+      "H",
+      "HR",
+      "RBI",
+      "SB",
+      "Notes",
+      "BA"
+    ],
+    "rows": []
+  }
+};
+let data = JSON.parse(localStorage.getItem('braydenRecruitingTrackerV1') || JSON.stringify(defaultData));
+
+const sections = document.querySelectorAll('section');
+document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  sections.forEach(s => s.classList.toggle('active', s.id === btn.dataset.tab));
+}));
+
+function val(v) { return v === null || v === undefined ? '' : String(v); }
+function cssClass(value) {
+  const v = val(value).toUpperCase();
+  if (v.includes('TIER 1')) return 'pill tier1';
+  if (v.includes('TIER 2')) return 'pill tier2';
+  if (v.includes('TIER 3')) return 'pill tier3';
+  if (v.includes('EMAIL SENT') || v.includes('DONE')) return 'pill sent';
+  if (v.includes('DRAFT')) return 'pill draft';
+  if (v.includes('FUTURE') || v.includes('UPCOMING')) return 'pill future';
+  if (v.includes('RESEARCH') || v.includes('⚠')) return 'pill needed';
+  return '';
+}
+function displayValue(v) {
+  const s = val(v);
+  const c = cssClass(s);
+  if (!c) return escapeHtml(s);
+  return `<span class="${c}">${escapeHtml(s)}</span>`;
+}
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function renderTable(targetId, datasetKey, searchable=false) {
+  const box = document.getElementById(targetId);
+  const pack = data[datasetKey];
+  let rows = pack.rows || [];
+  if (datasetKey === 'master') {
+    const q = document.getElementById('search').value.toLowerCase();
+    const tier = document.getElementById('tierFilter').value;
+    const status = document.getElementById('statusFilter').value;
+    rows = rows.filter(r => {
+      const blob = Object.values(r).map(val).join(' ').toLowerCase();
+      const statusBlob = [r['Status'], r['Coach Name'], r['Draft Created']].map(val).join(' ').toUpperCase();
+      return (!q || blob.includes(q)) && (!tier || r['Tier'] === tier) && (!status || statusBlob.includes(status));
+    });
+  }
+  const headers = pack.headers;
+  const html = `<table data-key="${datasetKey}"><thead><tr>${headers.map(h=>`<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>` +
+    rows.map((r, rowIndex) => `<tr>${headers.map(h=>`<td contenteditable="true" data-row="${rowIndex}" data-header="${escapeHtml(h)}">${displayValue(r[h])}</td>`).join('')}</tr>`).join('') +
+    `</tbody></table>`;
+  box.innerHTML = html;
+  box.querySelectorAll('td').forEach(td => td.addEventListener('input', cellChanged));
+}
+function cellChanged(e) {
+  const table = e.target.closest('table');
+  const key = table.dataset.key;
+  const header = e.target.dataset.header;
+  const visibleIndex = Number(e.target.dataset.row);
+  let rows = data[key].rows;
+  if (key === 'master') {
+    const q = document.getElementById('search').value.toLowerCase();
+    const tier = document.getElementById('tierFilter').value;
+    const status = document.getElementById('statusFilter').value;
+    rows = rows.filter(r => {
+      const blob = Object.values(r).map(val).join(' ').toLowerCase();
+      const statusBlob = [r['Status'], r['Coach Name'], r['Draft Created']].map(val).join(' ').toUpperCase();
+      return (!q || blob.includes(q)) && (!tier || r['Tier'] === tier) && (!status || statusBlob.includes(status));
+    });
+  }
+  const rowObj = rows[visibleIndex];
+  if (rowObj) rowObj[header] = e.target.innerText.trim();
+  updateStatsFromRows();
+  updateKpis();
+}
+function updateStatsFromRows() {
+  (data.seasonStats.rows || []).forEach(r => {
+    const ab = parseFloat(r['AB']); const h = parseFloat(r['H']);
+    if (!isNaN(ab) && ab > 0 && !isNaN(h)) r['BA'] = (h/ab).toFixed(3).replace(/^0/, '');
+  });
+}
+function updateKpis() {
+  const rows = data.master.rows || [];
+  document.getElementById('kpiSchools').textContent = rows.length;
+  document.getElementById('kpiSent').textContent = rows.filter(r => val(r.Status).toUpperCase().includes('EMAIL SENT')).length;
+  document.getElementById('kpiDrafts').textContent = rows.filter(r => val(r.Status).toUpperCase().includes('DRAFT')).length;
+  document.getElementById('kpiResearch').textContent = rows.filter(r => Object.values(r).join(' ').toUpperCase().includes('RESEARCH NEEDED')).length;
+}
+function renderAll() {
+  updateStatsFromRows();
+  renderTable('trackerTable','master',true);
+  renderTable('researchTable','emailResearch');
+  renderTable('calendarTable','calendar');
+  renderTable('statsTable','seasonStats');
+  updateKpis();
+  document.getElementById('lastSaved').textContent = localStorage.getItem('braydenRecruitingTrackerSavedAt') || 'not saved yet';
+}
+['search','tierFilter','statusFilter'].forEach(id => document.getElementById(id).addEventListener('input', () => renderTable('trackerTable','master',true)));
+document.getElementById('saveBtn').addEventListener('click', () => {
+  localStorage.setItem('braydenRecruitingTrackerV1', JSON.stringify(data));
+  const stamp = new Date().toLocaleString();
+  localStorage.setItem('braydenRecruitingTrackerSavedAt', stamp);
+  document.getElementById('lastSaved').textContent = stamp;
+  alert('Saved in this browser.');
+});
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'brayden-recruiting-tracker-backup.json';
+  a.click();
+});
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Reset all browser edits back to the original XLSX data?')) {
+    localStorage.removeItem('braydenRecruitingTrackerV1');
+    localStorage.removeItem('braydenRecruitingTrackerSavedAt');
+    data = JSON.parse(JSON.stringify(defaultData));
+    renderAll();
+  }
+});
+renderAll();
+</script>
+</body>
+</html>
